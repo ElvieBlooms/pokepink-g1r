@@ -292,6 +292,32 @@ return function(mod)
   -- question) with the given species' id rather than its name.  In the cart
   -- it's the name (wStringBuffer), and with Clefairy in the PIKACHU slot the
   -- two differ, so the id is turned into the name just before it's shown.
+  -- Pink's lines that call the player or the rival a boy (gender_text.lua)
+  -- follow the looks chosen in Emerald Lens: each has a girl and an enby
+  -- wording under its own label, and the one shown is picked as the line
+  -- comes up.  Without Emerald Lens, or with its TEXT OFF, Pink's stands.
+  local GENDERED = {}
+  for label, alt in pairs(own("gender_text.lua")) do
+    for _, mode in ipairs({ "girl", "enby" }) do
+      if alt[mode] then
+        local id = label .. "_Pink_" .. mode
+        mod.content.text:register(id, alt[mode])
+        GENDERED[label] = GENDERED[label] or { who = alt.who }
+        GENDERED[label][mode] = id
+      end
+    end
+  end
+  local function genderedLabel(textId)
+    local alt = type(textId) == "string" and GENDERED[textId]
+    if not alt then return textId end
+    local lens = mod.find("emerald_lens")
+    local get = lens and type(lens.exports) == "table" and lens.exports.textGenders
+    if type(get) ~= "function" then return textId end
+    local ok, genders = pcall(get)
+    local mode = ok and type(genders) == "table" and genders[alt.who]
+    return mode and alt[mode] or textId
+  end
+
   local okCmd, Commands = pcall(require, "src.script.Commands")
   if okCmd and type(Commands) == "table" and type(Commands.show_text) == "function"
       and not Commands.__pinkMonName then
@@ -306,7 +332,7 @@ return function(mod)
           ctx.pendingPokemonName = mon.name
         end
       end
-      return showText(ctx, textId, subs, ...)
+      return showText(ctx, genderedLabel(textId), subs, ...)
     end
   else
     mod.log:warn("can't reach the script text; the nickname question may name the partner PIKACHU")

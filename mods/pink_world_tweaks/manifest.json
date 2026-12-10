@@ -12,7 +12,9 @@
     "pink_partner@>=0.2.0",
     "pink_species@>=0.2.0"
   ],
-  "optional_dependencies": [],
+  "optional_dependencies": [
+    "emerald_lens"
+  ],
   "conflicts": [],
   "incompatible": [],
   "games": [
