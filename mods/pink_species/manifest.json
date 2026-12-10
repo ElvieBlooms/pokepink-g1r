@@ -18,5 +18,8 @@
     "yellow"
   ],
   "experimental": true,
-  "description": "Pokemon Pink: Clefairy's learnset and Surf/Swift, and the Linking Cable that evolves trade Pokemon."
+  "description": "Pokemon Pink: Clefairy's learnset and Surf/Swift, and the Linking Cable that evolves trade Pokemon.",
+  "permissions": [
+    "engine_internals"
+  ]
 }

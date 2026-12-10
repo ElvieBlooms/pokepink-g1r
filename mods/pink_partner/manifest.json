@@ -16,5 +16,8 @@
     "yellow"
   ],
   "experimental": true,
-  "description": "Pokemon Pink prototype: Yellow's partner becomes Clefairy by swapping the Pikachu/Clefairy and Raichu/Clefable species slots."
+  "description": "Pokemon Pink prototype: Yellow's partner becomes Clefairy by swapping the Pikachu/Clefairy and Raichu/Clefable species slots.",
+  "permissions": [
+    "engine_internals"
+  ]
 }

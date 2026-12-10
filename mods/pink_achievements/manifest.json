@@ -17,7 +17,9 @@
   "games": [
     "yellow"
   ],
-  "permissions": [],
+  "permissions": [
+    "engine_internals"
+  ],
   "experimental": false,
   "description": "Pokemon Pink's own achievement list for Recomp Achievements: on the Pokemon Pink cart it takes the RA Yellow list's place and goes on its own leaderboard."
 }

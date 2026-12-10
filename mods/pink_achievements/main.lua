@@ -11,7 +11,22 @@
 -- the PIKACHU slot the partner checks follow Clefairy. The rest are Pink's
 -- and are checked here, from the save and the game's events.
 
+-- Pink only runs inside the Pokémon Pink cart.  With the cart installed,
+-- choosing plain Yellow (or another cart) leaves the game as it is.  A loose
+-- install with no Pink cart still plays Pink.
+local function inPink()
+  local ok, SaveData = pcall(require, "src.core.SaveData")
+  if not ok then return true end
+  local cart = SaveData.getCart()
+  if cart then return cart == "pokepink" end
+  local okStore, CartStore = pcall(require, "src.carts.CartStore")
+  if not okStore then return true end
+  local okGet, pink = pcall(CartStore.get, "pokepink")
+  return not (okGet and pink)
+end
+
 return function(mod)
+  if not inPink() then return end
   local found = mod.find and mod.find("recomp_achievements")
   local ach = found and found.exports
   if not (ach and type(ach.supports) == "function" and ach.supports("cart_lists")) then

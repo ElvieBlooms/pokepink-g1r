@@ -20,5 +20,8 @@
     "yellow"
   ],
   "experimental": true,
-  "description": "Pokemon Pink: wild encounters, Super Rod tables and trainer teams (manga Gym Leaders and rivals, Red/Blue trainers restored)."
+  "description": "Pokemon Pink: wild encounters, Super Rod tables and trainer teams (manga Gym Leaders and rivals, Red/Blue trainers restored).",
+  "permissions": [
+    "engine_internals"
+  ]
 }

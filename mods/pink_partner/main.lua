@@ -11,7 +11,22 @@
 -- Nothing here is copied out of the ROM: every record is read from the
 -- player's own imported data at load time and moved between slots.
 
+-- Pink only runs inside the Pokémon Pink cart.  With the cart installed,
+-- choosing plain Yellow (or another cart) leaves the game as it is.  A loose
+-- install with no Pink cart still plays Pink.
+local function inPink()
+  local ok, SaveData = pcall(require, "src.core.SaveData")
+  if not ok then return true end
+  local cart = SaveData.getCart()
+  if cart then return cart == "pokepink" end
+  local okStore, CartStore = pcall(require, "src.carts.CartStore")
+  if not okStore then return true end
+  local okGet, pink = pcall(CartStore.get, "pokepink")
+  return not (okGet and pink)
+end
+
 return function(mod)
+  if not inPink() then return end
   -- internal id -> the species whose data it should carry
   local SWAP = {
     PIKACHU  = "CLEFAIRY",

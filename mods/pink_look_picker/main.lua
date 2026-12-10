@@ -10,7 +10,22 @@
 -- is asked for the same way the START menu asks (engine_internals: the
 -- mods runtime).  With none of them loaded, Oak asks nothing.
 
+-- Pink only runs inside the Pokémon Pink cart.  With the cart installed,
+-- choosing plain Yellow (or another cart) leaves the game as it is.  A loose
+-- install with no Pink cart still plays Pink.
+local function inPink()
+  local ok, SaveData = pcall(require, "src.core.SaveData")
+  if not ok then return true end
+  local cart = SaveData.getCart()
+  if cart then return cart == "pokepink" end
+  local okStore, CartStore = pcall(require, "src.carts.CartStore")
+  if not okStore then return true end
+  local okGet, pink = pcall(CartStore.get, "pokepink")
+  return not (okGet and pink)
+end
+
 return function(mod)
+  if not inPink() then return end
   mod.options:define({
     { key = "ask", type = "toggle", label = "ASK AT NEW GAME", default = true },
   })

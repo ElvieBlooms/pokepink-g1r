@@ -33,6 +33,10 @@ every mod at one release and plays as its own game with its own saves.
 To install the mods by hand instead, get every `pink_*-X.Y.Z.zip` from the
 same release, then **MODS > Import mod .zip** each one on Yellow and enable them all.
 
+With the cart installed, the Pink mods only run inside it: plain Yellow and
+other carts play as they would without them. Loose mods with no Pink cart
+installed play Pink on Yellow as before.
+
 Pink's Super Game Boy border comes as a skin, `pink_sgb_border.zip`, next to
 the cart. Install it from the launcher's **SKINS** tab; a cart can't carry a
 skin itself. See [skins/pink_sgb_border](skins/pink_sgb_border/README.md).
