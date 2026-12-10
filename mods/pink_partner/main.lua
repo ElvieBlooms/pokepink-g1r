@@ -95,7 +95,8 @@ return function(mod)
       image = vanillaPikachu.image,
       frames = 3,
       walker = false,
-      paletteSource = "SPRITE_PIKACHU",
+      -- ADVANCED colours want the ROM sprite-table slot, not a sprite id
+      paletteSource = vanillaPikachu.source or "ROM:SpriteSheetPointerTable[60]",
     })
   end
 

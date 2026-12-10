@@ -39,11 +39,23 @@ return function(mod)
     return rec and rec.image
   end
 
+  -- ADVANCED colours read a sprite's palette from its ROM sprite-table slot,
+  -- so new sheets borrow one: the BUSYBODY is Pink's manga Blue and wears the
+  -- rival's, and manga Yellow wears Pikachu's yellow.  Read from the records
+  -- while they're still the game's own; the numbers stand in otherwise.
+  local function romSlot(id, fallback)
+    local rec = mod.content.sprites:get(id)
+    return rec and (rec.paletteSource or rec.source) or fallback
+  end
+  local BLUE_PALETTE = romSlot("SPRITE_BLUE", "ROM:SpriteSheetPointerTable[1]")
+  local YELLOW_PALETTE = "ROM:SpriteSheetPointerTable[60]" -- SPRITE_PIKACHU, before pink_partner replaces it
+
   mod.content.sprites:override("SPRITE_PINK_BUSYBODY", {
     id = "SPRITE_PINK_BUSYBODY",
     image = sheet("sprites/pink_busybody.png", "SPRITE_SUPER_NERD"),
     frames = 6,
     walker = true,
+    paletteSource = BLUE_PALETTE,
   })
 
   for id, text in pairs(C.text) do
@@ -227,6 +239,7 @@ return function(mod)
     image = sheet("sprites/pink_yellow.png", "SPRITE_SAFARI_ZONE_WORKER"),
     frames = 6,
     walker = true,
+    paletteSource = YELLOW_PALETTE,
   })
 
   -- the visiting Pikachu keeps Pink's SPRITE_CLEFAIRY: pink_partner swaps
