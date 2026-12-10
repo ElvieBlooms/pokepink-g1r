@@ -66,9 +66,15 @@ return function(mod)
     end
   end
 
-  -- Pink plays Yellow's unused song here; the engine doesn't import it, so
-  -- the rival's encounter theme stands in.
-  local MUSIC = "Music_MeetRival"
+  -- Pink plays Yellow's unused song here.  The engine imports its bank (32,
+  -- with Surfing Pikachu and Jessie & James) but has no header for it, so
+  -- this adds one: four channels at $41DD, between MeetJessieJames and
+  -- GBPrinter (audio/headers/musicheaders4.asm).  It plays from the
+  -- player's own import; only the address ships.
+  local MUSIC = "Music_YellowUnusedSong"
+  if mod.content.music:get(MUSIC) == nil then
+    mod.content.music:register(MUSIC, { address = 0x41DD, bank = 32, engine = 3 })
+  end
 
   local HOUSE_MAP, houseName
 

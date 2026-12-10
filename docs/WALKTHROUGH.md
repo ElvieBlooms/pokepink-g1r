@@ -59,7 +59,7 @@ Clefairy, and the real Pikachu is a normal wild Pokémon again.
 ## Routes 5 and 6, the north-south Underground Path
 
 - [ ] The Underground Path entrance on Route 5 has a trade: VOLTORB for KADABRA nicknamed HOUDINI.
-- [ ] Inside the north-south Underground Path, the **BUSYBODY** walks up and battles you: GASTLY L19, SQUIRTLE L21. **Expected:** the rival's encounter music plays for him (Pink uses a song the engine doesn't import), and there's no line when he beats you.
+- [ ] Inside the north-south Underground Path, the **BUSYBODY** walks up and battles you: GASTLY L19, SQUIRTLE L21. His music is Yellow's unused song, as in Pink. **Expected:** there's no line when he beats you.
 - [ ] Lose to him and he catches you again next time. Beat him and he leaves.
 - [ ] Back in Cerulean, the trashed house now has the Busybody, ready for a rematch with the same team.
 
