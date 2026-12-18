@@ -465,8 +465,7 @@ return function(mod)
     -- Party icons: Pink gives every Pokemon its own icon instead of Yellow's
     -- shared shapes.  This uses the Minidex 001-251 (Chamber, Soloo993, Blue
     -- Emerald, Lake, Neslug and Pikachu25, free to use with credit), as Facets
-    -- does: one two-frame 16x16 icon per Pokemon, by Pokedex number, so the
-    -- Clefairy in the PIKACHU slot gets Clefairy's.  Gen 1's party menu keeps
+    -- does: one two-frame 16x16 icon per Pokemon, by Pokedex number.  Gen 1's party menu keeps
     -- the game's icon class after the hook and draws by it (mirrored halves,
     -- the class's own frames), so while one of these is drawn it gets frames
     -- 0 and 1, drawn whole (the same wrap as Facets).

@@ -360,8 +360,8 @@ return { maps = {
   beach = {
     championShows = { "FAIRY", "IMPOSTER" },
     cries = {
-      FAIRY = "CLEFAIRY",
-      PIKACHU = "PIKACHU",
+      FAIRY = "PIKACHU",
+      PIKACHU = "CLEFAIRY",
     },
     event = "EVENT_BEAT_SUMMERBEACHHOUSE_TRAINER_0",
     faceFrom = { {

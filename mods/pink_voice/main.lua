@@ -27,7 +27,8 @@ return function(mod)
   if not inPink() then return end
   local COUNT = 42
 
-  -- clips back on: playCry("PIKACHU") -- the Clefairy slot -- uses them
+  -- clips back on: the partner's cry (CLEFAIRY, through pink_partner's
+  -- partner.species hook) uses them
   mod.content.audio:override("pikaCries", COUNT)
 
   local okS, Sound = pcall(require, "src.core.Sound")

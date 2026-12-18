@@ -7,8 +7,8 @@
 -- isn't shown.
 --
 -- Most entries borrow one of Recomp Achievements' own Yellow checks
--- (`uses` in list.lua): Pink plays like Yellow there, and with Clefairy in
--- the PIKACHU slot the partner checks follow Clefairy. The rest are Pink's
+-- (`uses` in list.lua): Pink plays like Yellow there, and from Recomp
+-- Achievements 2.9.2 the partner checks follow Clefairy. The rest are Pink's
 -- and are checked here, from the save and the game's events.
 
 -- Pink only runs inside the Pokémon Pink cart.  With the cart installed,
@@ -127,12 +127,10 @@ return function(mod)
     unlockIf("linking_cable", cable > 0)
     progress("linking_cable_all", cable)
     unlockIf("prize_porygon", owned(s, "PORYGON"))
-    -- and the CLEFAIRY slot holds the real Pikachu
-    unlockIf("pikachu", owned(s, "CLEFAIRY"))
-    -- the PIKACHU slot holds Clefairy on this cart
+    unlockIf("pikachu", owned(s, "PIKACHU"))
     local surfs = false
     for _, mon in ipairs(type(s.party) == "table" and s.party or {}) do
-      if type(mon) == "table" and mon.species == "PIKACHU" and knowsSurf(mon) then surfs = true break end
+      if type(mon) == "table" and mon.species == "CLEFAIRY" and knowsSurf(mon) then surfs = true break end
     end
     unlockIf("surf", surfs)
     unlockIf("surf_score", (tonumber(s.surfingHighScore) or 0) >= SURF_SCORE)

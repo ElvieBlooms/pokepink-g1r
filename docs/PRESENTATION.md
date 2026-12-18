@@ -49,4 +49,4 @@ player's vanilla import exactly before composing Pink's).
 
 - Pink's rewritten text and the small script changes (gifts, pets, dolls, the
   Dojo master, the S.S. Anne captain) went into pink_world_tweaks.
-- The Pikachu/Clefairy overworld sheet swap went into pink_partner.
+- The Pikachu/Clefairy overworld sheet swap (Pink's maps show each with the other's sheet) went into pink_partner.

@@ -263,8 +263,8 @@ return function(mod)
     paletteSource = YELLOW_PALETTE,
   })
 
-  -- the visiting Pikachu keeps Pink's SPRITE_CLEFAIRY: pink_partner swaps
-  -- that sheet to Pikachu, as Pink does
+  -- the visiting Pikachu keeps Pink's SPRITE_CLEFAIRY: pink_partner points
+  -- that sheet at Pikachu's, as Pink's maps do
   local PIKACHU_SPRITE = "SPRITE_CLEFAIRY"
 
   local beach = mod.content.maps:get(BEACH)
@@ -356,6 +356,12 @@ return function(mod)
         TEXT_PINK_SUMMERBEACHHOUSE_FAIRY = {
           { "play_cry", B.cries.FAIRY, true },
           { "show_text", B.text.Fairy },
+        },
+        -- the surfing partner: Yellow's script plays PIKACHU's cry here,
+        -- Pink's plays Clefairy's
+        TEXT_SUMMERBEACHHOUSE_PIKACHU = {
+          { "play_cry", B.cries.PIKACHU, true },
+          { "show_text", "_SummerBeachHousePikachuText" },
         },
       },
     })

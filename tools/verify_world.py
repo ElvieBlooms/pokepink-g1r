@@ -55,13 +55,15 @@ io.stderr:write("@@JSON@@" .. enc({ maps = m, tilesets = t, cut = f.cutTreeSwaps
   mart = data.text_pointers.CeladonMart4F.TEXT_CELADONMART4F_CLERK.mart,
   cable = data.items.ITEM_32.name, trades = f.trades,
   text = { chap = data.text._PinkVermilionReturningChapText ~= nil, sign = data.text._PinkVermilionDockSignText ~= nil },
-  scripts = { vermilion = data.map_scripts.VERMILION_CITY and #data.map_scripts.VERMILION_CITY or 0,
-              dock = data.map_scripts.VERMILION_DOCK and #data.map_scripts.VERMILION_DOCK or 0,
-              hof = data.map_scripts.HALL_OF_FAME and #data.map_scripts.HALL_OF_FAME or 0,
-              prizes = data.map_scripts.GAME_CORNER_PRIZE_ROOM and #data.map_scripts.GAME_CORNER_PRIZE_ROOM or 0 },
+  -- newer engines keep map scripts out of data (src/script/MapScripts.lua)
+  scripts = (function(ms) return { vermilion = ms.VERMILION_CITY and #ms.VERMILION_CITY or 0,
+              dock = ms.VERMILION_DOCK and #ms.VERMILION_DOCK or 0,
+              hof = ms.HALL_OF_FAME and #ms.HALL_OF_FAME or 0,
+              prizes = ms.GAME_CORNER_PRIZE_ROOM and #ms.GAME_CORNER_PRIZE_ROOM or 0 }
+  end)(data.map_scripts or require("src.core.Data").map_scripts or {}),
   prizeNames = (function()
     local out = {}
-    for _, id in ipairs({ "ABRA", "GROWLITHE", "SLOWPOKE", "CLEFABLE", "DRAGONAIR", "PORYGON" }) do
+    for _, id in ipairs({ "ABRA", "GROWLITHE", "SLOWPOKE", "RAICHU", "DRAGONAIR", "PORYGON" }) do
       out[#out + 1] = data.pokemon[id] and data.pokemon[id].name or "?"
     end
     return out

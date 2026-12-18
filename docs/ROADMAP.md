@@ -13,14 +13,14 @@
 
 ## Decisions
 
-**Partner by species-slot swap, not engine changes.** The engine identifies
-Yellow's partner by the internal species ID `PIKACHU` in ~20 places. Instead
-of changing that, `pink_partner` moves Clefairy's data into the `PIKACHU` slot
-and Pikachu's into `CLEFAIRY` (same for Raichu/Clefable). Every other mod must
-write Clefairy as `PIKACHU`, Clefable as `RAICHU`, Pikachu as `CLEFAIRY` and
-Raichu as `CLEFABLE`. `tools/gen_pink_data.py` does this automatically.
-Trade-off: trading or converting a save outside the cart turns the partner
-back into a Pikachu.
+**Partner through the engine's `partner.species` hook.** Until 0.3.4 the
+port swapped the `PIKACHU` and `CLEFAIRY` species slots (and `RAICHU` and
+`CLEFABLE`), because the engine only knew `PIKACHU` as the partner. That
+leaked into other mods: their wild Pikachu came out as Clefairy. Engine
+0.4.18 added `partner.species` (asked for in the engine issue), so from
+0.3.5 `pink_partner` answers `CLEFAIRY`, every species keeps its own id, and
+old saves are renamed once as they load (`mods/pink_partner/migrate.lua`).
+The generators' `SWAP` tables are kept, empty.
 
 **Rival party numbers.** Pink calls its rivals with fixed party numbers
 (Rival 2: 1 SS Anne, 2 Tower, 3 Silph, 4 Route 22; Rival 3: 1). Vanilla
@@ -30,10 +30,9 @@ so **pink_manga_events must keep vanilla's rival party-number logic** rather
 than porting Pink's fixed numbers.
 
 **Species data** is compared field by field against the import and written
-to the slot that carries each species, so Pink's Clefairy data patches the
-`PIKACHU` slot. `pink_species` loads after `pink_partner` (so the swap is in
-place) and before `pink_encounters_trainers` (whose trainer movesets are
-built from the merged learnsets, as the ROM builds them from Pink's).
+under each species' own id. `pink_species` loads before
+`pink_encounters_trainers` (whose trainer movesets are built from the merged
+learnsets, as the ROM builds them from Pink's).
 
 **Moved out of pink_species:** the split Geodude/Jynx palette lines (Pink's
 `data/pokemon/palettes.asm`) need new palettes, so they go with

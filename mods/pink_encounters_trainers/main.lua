@@ -2,10 +2,7 @@
 --
 -- Pokemon Pink's wild tables, Super Rod tables and trainer parties.
 -- data.lua is generated from Pink's disassembly by gen_pink_data.py and
--- lists only what differs from vanilla Yellow.  Species ids use the
--- pink_partner slots (internal PIKACHU is Clefairy, CLEFAIRY is Pikachu,
--- RAICHU is Clefable, CLEFABLE is Raichu), which is why pink_partner is a
--- dependency.
+-- lists only what differs from vanilla Yellow.
 
 -- Pink only runs inside the Pokémon Pink cart.  With the cart installed,
 -- choosing plain Yellow (or another cart) leaves the game as it is.  A loose

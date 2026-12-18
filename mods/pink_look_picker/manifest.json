@@ -1,11 +1,11 @@
 {
   "id": "pink_look_picker",
   "name": "Pink Look Picker",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
-  "game_version": ">=0.0.0-dev <1.0.0",
+  "game_version": ">=0.4.18 <1.0.0",
   "category": "UI",
   "priority": 120,
   "dependencies": [],

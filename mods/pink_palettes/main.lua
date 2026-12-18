@@ -37,15 +37,14 @@ return function(mod)
   end
 
   -- Species that get their own palette in Pink: Raticate, the Geodude line,
-  -- Cubone and Marowak on the new grey; Jynx on 0F.  Keys are pink_partner
-  -- slots.
+  -- Cubone and Marowak on the new grey; Jynx on 0F.
   for slot, name in pairs(P.species) do
     mod.content.pokemon:patch(slot, { palette = name })
   end
 
   -- In the colour-pack mode the engine colours a species through Yellow's
   -- Game Boy Color palettes, but a species with its own `palette` field
-  -- (Clefairy in the PIKACHU slot, and the species above) skips that and
+  -- (the species above) skips that and
   -- gets the Super Game Boy set, whose white is Yellow's warm 31,31,30: a
   -- cream box behind the partner's picture and the battle text.  Such a
   -- species is looked up the way every other one is (engine_internals).

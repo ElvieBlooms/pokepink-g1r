@@ -45,7 +45,7 @@ skin itself. See [skins/pink_sgb_border](skins/pink_sgb_border/README.md).
 
 | Mod | What it does | Status |
 |---|---|---|
-| `pink_partner` | Clefairy is your partner instead of Pikachu (species-slot swap, follower, cry) | prototype |
+| `pink_partner` | Clefairy is your partner instead of Pikachu (the engine's partner hook, follower, cry, moving old saves) | needs playtest |
 | `pink_encounters_trainers` | Pink's wild Pokémon, Super Rod tables and trainer teams | done, needs playtest |
 | `pink_species` | Clefairy's and Clefable's learnsets, Surf/Swift, the Linking Cable | done, needs playtest |
 | `pink_world_tweaks` | map edits, new Cut trees, Mansion ledges, rooftop Fly, Linking Cable in the Celadon mart, Vermilion Dock item | done, needs playtest |
@@ -57,8 +57,8 @@ skin itself. See [skins/pink_sgb_border](skins/pink_sgb_border/README.md).
 | `pink_achievements` | Cart extra, not in Pink: Pink's own 77-achievement list for Recomp Achievements, in the RA Yellow list's place on the cart, with its own leaderboard | verified headlessly (`tests/achievements.lua`), needs playtest |
 | `pink_look_picker` | Cart extra, not in Pink: at NEW GAME Oak offers PRISM (Facets, Emerald Lens) to pick your look | verified headlessly, needs playtest |
 
-The Pink mods that touch species depend on `pink_partner`: they refer to Clefairy and Pikachu
-by their swapped internal IDs (see [docs/ROADMAP.md](docs/ROADMAP.md)).
+Every species keeps its own id; the partner is chosen with the engine's
+`partner.species` hook, so Pink needs gen1recomp 0.4.18 or newer.
 Load order is `pink_partner`, `pink_species`, `pink_palettes`, `pink_world_tweaks`, then `pink_encounters_trainers`.
 
 ## Layout

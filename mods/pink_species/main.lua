@@ -3,7 +3,7 @@
 -- Pokemon Pink's species changes and the Linking Cable.
 -- species_data.lua is generated from Pink's disassembly by
 -- tools/gen_pink_data.py and lists only fields that differ from vanilla
--- Yellow, keyed by the pink_partner slot (PIKACHU carries Clefairy).
+-- Yellow, by species id.
 
 -- Pink only runs inside the Pokémon Pink cart.  With the cart installed,
 -- choosing plain Yellow (or another cart) leaves the game as it is.  A loose

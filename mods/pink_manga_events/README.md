@@ -45,7 +45,7 @@ of him and he'll challenge you without the reveal.
 
 The Surfin' Dude and your Clefairy's stand-in move aside, the Dude now knows
 it's a Clefairy that surfs, and the visiting Pikachu uses the game's own
-Pikachu overworld art (pink_partner's sheet swap).
+Pikachu overworld art (pink_partner points Pink's `SPRITE_CLEFAIRY` at it, as Pink's maps do).
 
 ## Mew
 

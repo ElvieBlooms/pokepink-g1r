@@ -17,9 +17,7 @@
 
 local PrizeVendor = {}
 
--- Pink's prizes (data/events/prizes.asm, prize_mon_levels.asm).  Species use
--- the pink_partner slots: Pink's Raichu is the real Raichu, which lives in
--- the CLEFABLE slot.
+-- Pink's prizes (data/events/prizes.asm, prize_mon_levels.asm).
 PrizeVendor.WINDOWS = {
   {
     { kind = "mon", species = "ABRA", level = 12, cost = 200 },
@@ -27,7 +25,7 @@ PrizeVendor.WINDOWS = {
     { kind = "mon", species = "SLOWPOKE", level = 20, cost = 1600 },
   },
   {
-    { kind = "mon", species = "CLEFABLE", level = 26, cost = 3200 },   -- Raichu
+    { kind = "mon", species = "RAICHU", level = 26, cost = 3200 },
     { kind = "mon", species = "DRAGONAIR", level = 28, cost = 5000 },
     { kind = "mon", species = "PORYGON", level = 24, cost = 9100 },
   },

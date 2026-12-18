@@ -1,15 +1,18 @@
--- Pink Partner (prototype)
+-- Pink Partner
 --
--- Yellow's engine identifies the partner by the internal species id
--- "PIKACHU" (follower, happiness, refusing to evolve, surfing).  Instead of
--- touching the engine, this mod swaps what the PIKACHU and CLEFAIRY slots
--- (and their evolutions RAICHU and CLEFABLE) contain: the partner keeps
--- the PIKACHU id, but everything the player sees -- name, dex number,
--- stats, types, sprites, cry, icon, palette, dex entry, moves -- is
--- Clefairy's.  The real CLEFAIRY slot carries Pikachu in turn.
+-- Your partner is Clefairy.  Since engine 0.4.18, Yellow asks the
+-- partner.species hook which species is the partner (the follower,
+-- happiness and mood, the PC refusals, surfing, the recorded cries, the
+-- evolution-stone refusal, the Oak's Lab gift and the Pallet Town grass
+-- battle), so this answers CLEFAIRY and every species keeps its own id: a
+-- Pikachu from Pink or from another mod is a real Pikachu.  The engine
+-- still checks the original trainer, so only the Clefairy Oak gives you is
+-- the partner.
 --
--- Nothing here is copied out of the ROM: every record is read from the
--- player's own imported data at load time and moved between slots.
+-- Saves from pink_partner 0.3.4 and earlier stored the partner under the
+-- PIKACHU id; migrate.lua renames them once as they load.
+--
+-- Nothing here is copied out of the ROM.
 
 -- Pink only runs inside the Pokémon Pink cart.  With the cart installed,
 -- choosing plain Yellow (or another cart) leaves the game as it is.  A loose
@@ -27,66 +30,41 @@ end
 
 return function(mod)
   if not inPink() then return end
-  -- internal id -> the species whose data it should carry
-  local SWAP = {
-    PIKACHU  = "CLEFAIRY",
-    CLEFAIRY = "PIKACHU",
-    RAICHU   = "CLEFABLE",
-    CLEFABLE = "RAICHU",
-  }
-
-  local function deepcopy(v)
-    if type(v) ~= "table" then return v end
-    local out = {}
-    for k, x in pairs(v) do out[k] = deepcopy(x) end
-    return out
+  local function own(name)
+    return assert(load(assert(mod:read(name), name .. " is missing"), "@" .. name))()
   end
 
-  -- snapshot every source record before writing anything, so the swap
-  -- never reads a slot it has already overwritten
-  local mons, cries = {}, {}
-  for id in pairs(SWAP) do
-    mons[id] = deepcopy(mod.content.pokemon:get(id))
-    cries[id] = deepcopy(mod.content.cries:get(id))
-  end
+  -- the answer replaces Yellow's PIKACHU outright, so next isn't asked
+  -- (engine docs/modding.md, "Yellow's partner species")
+  mod.hooks:wrap("partner.species", function(next, ctx)
+    return "CLEFAIRY"
+  end)
 
-  -- battle palettes are looked up by species id, so each slot names the
-  -- palette of the species it now carries.  (The party icon needs nothing:
-  -- it is looked up by dex number, which moves with the record.)
-  local PALETTE = {
-    PIKACHU = "PINKMON", RAICHU = "PINKMON",       -- Clefairy, Clefable
-    CLEFAIRY = "YELLOWMON", CLEFABLE = "YELLOWMON", -- Pikachu, Raichu
-  }
+  -- saves written before the hook: rename the swapped ids before the
+  -- engine checks or uses the save
+  local migrate = own("migrate.lua")
+  mod.events:on("save.loading", function(ev)
+    local raw = ev and ev.raw
+    if type(raw) ~= "table" or not migrate.needed(raw) then return end
+    local n = migrate.run(raw)
+    mod.log:info("save from pink_partner %s: renamed %d Pokémon and %d Pokédex marks to their own species",
+      tostring(migrate.writtenWith(raw)), n.mons, n.dex)
+  end)
 
-  for id, from in pairs(SWAP) do
-    local src = mons[from]
-    if not src then
-      mod.log:warn("no vanilla record for %s; slot left alone", from)
-    else
-      local rec = deepcopy(src)
-      rec.id = id
-      rec.index = mons[id] and mons[id].index or rec.index
-      rec.source = nil
-      -- evolution targets live in swapped slots too
-      for _, evo in ipairs(rec.evolutions or {}) do
-        local target = evo.species
-        for slot, carried in pairs(SWAP) do
-          if carried == target then evo.species = slot break end
-        end
-      end
-      -- the cry and palette follow the species, not the slot
-      rec.cry = id
-      rec.palette = PALETTE[id]
-      mod.content.pokemon:override(id, rec)
-
-      if cries[from] then mod.content.cries:override(id, cries[from]) end
-    end
-  end
-
-  -- Yellow voices anything with the PIKACHU id with its recorded clips.
-  -- Until Pink's own Clefairy clips are wired in, turn those off so the
-  -- partner uses the (swapped) Clefairy chip cry instead.
+  -- Yellow voices the partner with its recorded Pikachu clips.  pink_voice
+  -- turns this back on with Pink's Clefairy clips; without it, Clefairy
+  -- keeps her normal cry rather than Pikachu's voice.
   mod.content.audio:override("pikaCries", false)
+
+  -- Oak's speech shows off your partner, as Pink does.  The speech reads
+  -- field.oakSpeech when it opens; the field registry has no key for it,
+  -- so it's set on the loaded data.
+  mod.events:on("game.ready", function(ev)
+    local field = ev and ev.game and ev.game.data and ev.game.data.field
+    if type(field) == "table" and type(field.oakSpeech) == "table" then
+      field.oakSpeech.demoSpecies = "CLEFAIRY"
+    end
+  end)
 
   -- overworld follower: Clefairy walking frames by Anima_nel (purchased for
   -- this project; not covered by the repo's MIT license).  Six 16x16 frames
@@ -97,8 +75,9 @@ return function(mod)
   -- modes the engine shades sprites by the red channel (>83% is transparent),
   -- so each colour's red value was lowered just enough to land on the right
   -- shade, and the recolour leaves red alone.
-  -- Pink swaps the two overworld sheets: SPRITE_CLEFAIRY (the Fan Club pet,
-  -- and the Pikachu Pink puts in Celadon and the beach house) shows Pikachu.
+  -- Pink's maps swap the two overworld sheets: SPRITE_CLEFAIRY (the Fan Club
+  -- pet, and the Pikachu Pink puts in Celadon and the beach house) shows
+  -- Pikachu, and SPRITE_PIKACHU, the follower's sheet, shows Clefairy.
   -- That art is the game's own, so point at the player's imported Pikachu
   -- sheet (read before the follower override below replaces the record).
   -- Yellow's SPRITE_CLEFAIRY has three standing frames; the Pikachu sheet's
@@ -122,65 +101,6 @@ return function(mod)
     walker = true,
     trueColor = true,
   })
-
-  -- Wild Pokémon from other mods.  Pink's own data uses the swapped slots,
-  -- but another mod's "PIKACHU" means a real Pikachu, so a swarm or contest
-  -- from another mod would turn up as Clefairy.  Every wild encounter is
-  -- swapped back to real names on its way out, except Pink's own Pikachu:
-  -- the CLEFAIRY slot rolled straight from the table on Route 2 or in the
-  -- Power Plant, the only places Pink puts it.  Pink never puts the PIKACHU,
-  -- RAICHU or CLEFABLE slots in the wild, so those always swap.  Scripted
-  -- battles (mod.world:startWildBattle), gifts, trades and trainer teams
-  -- don't pass through these hooks and keep the slot names.
-  local OWN_PIKACHU = { ROUTE_2 = true, POWER_PLANT = true }
-
-  local function realName(species, ownRoll, mapId)
-    if species == "CLEFAIRY" and ownRoll and OWN_PIKACHU[mapId] then return species end
-    return SWAP[species] or species
-  end
-
-  local function swapped(enc, ownRoll, mapId)
-    if type(enc) ~= "table" or not SWAP[enc.species] then return enc end
-    local to = realName(enc.species, ownRoll, mapId)
-    if to == enc.species then return enc end
-    local out = {}
-    for k, v in pairs(enc) do out[k] = v end
-    out.species = to
-    return out
-  end
-
-  -- encounters as the table rolled them, before any other mod's wrapper,
-  -- with the species they were rolled as (weak keys: nothing outlives its battle)
-  local tableRolls = setmetatable({}, { __mode = "k" })
-  mod.hooks:wrap("encounter.roll", function(next, encDef, ctx)
-    local enc = next(encDef, ctx)
-    if type(enc) == "table" then tableRolls[enc] = enc.species end
-    return enc
-  end, -1000)
-
-  mod.hooks:wrap("encounter.species", function(next, enc, ctx)
-    local out = next(enc, ctx)
-    local own = type(out) == "table" and tableRolls[out] == out.species
-    return swapped(out, own, ctx and ctx.mapId)
-  end, 1000)
-
-  mod.hooks:wrap("encounter.fishing", function(next, rod, mapId, candidates)
-    return swapped(next(rod, mapId, candidates), false, mapId)
-  end, 1000)
-
-  -- previews (mod.world:effectiveEncounters): the same names, by weight
-  mod.hooks:wrap("encounter.table", function(next, dist, ctx)
-    local d = next(dist, ctx)
-    if type(d) ~= "table" then return d end
-    local mapId = ctx and ctx.mapId
-    local out, changed = {}, false
-    for species, weight in pairs(d) do
-      local to = realName(species, true, mapId)
-      if to ~= species then changed = true end
-      out[to] = (out[to] or 0) + weight
-    end
-    return changed and out or d
-  end, 1000)
 
   -- Tester option, off by default: turn it on in the mod manager to get one
   -- Moon Stone per save (the first time you enter a map), for checking that

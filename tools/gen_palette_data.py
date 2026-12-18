@@ -13,7 +13,11 @@ with the player's imported palettes and writes only what differs:
 """
 import json, os, re, subprocess, sys
 
-SWAP = {"PIKACHU": "CLEFAIRY", "CLEFAIRY": "PIKACHU", "RAICHU": "CLEFABLE", "CLEFABLE": "RAICHU"}
+# Pink's species constants are used as they are: since engine 0.4.18 the
+# partner is chosen with the partner.species hook (pink_partner), so the
+# Pikachu and Clefairy slots are no longer swapped.  Kept empty so the
+# old swap points stay visible.
+SWAP = {}
 
 
 def load_import(gen_dir):

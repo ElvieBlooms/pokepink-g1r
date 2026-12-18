@@ -331,7 +331,7 @@ return {
     {
       dialogset = 1,
       get = "STARMIE",
-      give = "CLEFAIRY",
+      give = "PIKACHU",
       nickname = "ASTRAL",
     },
     {
